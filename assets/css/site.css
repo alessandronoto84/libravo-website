@@ -472,3 +472,4 @@ html.js .panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip
   .goals td:nth-child(3)::before{content:"Druck"}
   .goals td:nth-child(4)::before{content:"Buchrücken"}
 }
+.lead+.who{margin-top:var(--s6)}
