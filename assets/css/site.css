@@ -63,7 +63,7 @@ h3{font-size:1.5rem;line-height:1.2}
 .rule{width:56px;height:2px;background:var(--accent);border:0;margin:var(--s4) 0 var(--s5)}
 
 /* Knöpfe */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:46px;padding:12px 22px;border-radius:var(--r-btn);border:1px solid var(--line2);background:transparent;color:var(--ink);font:600 .86rem/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:46px;padding:12px 22px;border-radius:var(--r-btn);border:1px solid var(--line2);background:transparent;color:var(--ink);font:600 .86rem/1.2 var(--f-body);text-align:center;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{background:var(--accent-soft);border-color:var(--accent-line);text-decoration:none}
 .btn.solid{background:var(--accent);color:var(--on-accent);border-color:transparent}
 .btn.solid:hover{background:var(--btn-hover)}
@@ -78,9 +78,12 @@ h3{font-size:1.5rem;line-height:1.2}
 .nav{display:flex;gap:var(--s5)}
 .nav a{color:var(--soft);text-decoration:none;font-size:.92rem}
 .nav a:hover{color:var(--link)}
+.login{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line2);border-radius:var(--r-btn);color:var(--ink);font-size:.92rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.login:hover{background:var(--accent-soft);border-color:var(--accent-line)}
 .menu-btn{display:none;background:none;border:1px solid var(--line2);border-radius:var(--r-btn);color:var(--ink);min-height:40px;padding:0 12px;font:600 .74rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 @media (max-width:980px){
   .menu-btn{display:inline-flex;align-items:center}
+  .top .wrap{gap:var(--s3)}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:var(--s2) max(20px,env(safe-area-inset-left)) var(--s4)}
   .nav.open{display:flex}
   .nav a{padding:var(--s3) 0;border-bottom:1px solid var(--line);font-size:1rem}
@@ -432,3 +435,40 @@ html.js .panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip
 .kinds h3{margin-bottom:var(--s4)}
 .kinds p{margin-top:var(--s4);max-width:var(--read);color:var(--soft)}
 #testkapitel{scroll-margin-top:110px}
+
+/* Anmelden: zwei Türen */
+.doors{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin:var(--s6) 0 var(--s7)}
+.doors li{display:flex;flex-direction:column;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s5);box-shadow:var(--shadow)}
+.doors h2{margin-top:0}
+.doors p{margin-bottom:var(--s5)}
+.doors .btn{margin-top:auto;width:100%;padding-inline:10px;letter-spacing:.04em}
+@media (max-width:640px){.doors{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:380px){.login{border:0;padding:0 4px}}
+
+/* Produktseiten */
+.phone.still{cursor:default}
+.phone.still img{width:100%;height:auto;border-radius:30px}
+.phone-note.under{margin-top:var(--s4)}
+.goals{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.goals table{width:100%;min-width:640px;border-collapse:collapse;text-align:left}
+.goals th,.goals td{padding:14px var(--s5);border-bottom:1px solid var(--line);font-weight:400;color:var(--soft)}
+.goals thead th{font-size:.875rem;color:var(--muted)}
+.goals tbody th{font-weight:600;color:var(--ink)}
+.goals tbody tr:last-child>*{border-bottom:0}
+.who.zwei{grid-template-columns:repeat(2,1fr)}
+@media (max-width:820px){.who.zwei{grid-template-columns:minmax(0,1fr)}}
+.suite-note{margin-top:var(--s6);max-width:var(--read);color:var(--soft)}
+.result-note{margin-top:var(--s5);color:var(--soft)}
+@media (max-width:640px){
+  .goals{overflow:visible;border:0;background:none}
+  .goals table,.goals tbody,.goals tr,.goals th,.goals td{display:block;min-width:0}
+  .goals thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .goals tbody{display:grid;gap:var(--s3)}
+  .goals tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:var(--s4)}
+  .goals th,.goals td{padding:2px 0;border:0}
+  .goals td{display:flex;justify-content:space-between;gap:var(--s4);text-align:right;font-size:.95rem}
+  .goals td::before{color:var(--muted);text-align:left}
+  .goals td:nth-child(2)::before{content:"E-Book"}
+  .goals td:nth-child(3)::before{content:"Druck"}
+  .goals td:nth-child(4)::before{content:"Buchrücken"}
+}

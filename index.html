@@ -21,10 +21,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=22">
+<link rel="stylesheet" href="assets/css/site.css?v=23">
 <link rel="stylesheet" href="assets/css/chat.css?v=1">
 <script src="assets/js/site.js?v=7" defer></script>
-<script src="assets/js/chat-wissen.js?v=1" defer></script>
+<script src="assets/js/chat-wissen.js?v=6" defer></script>
 <script src="assets/js/chat.js?v=1" defer></script>
 </head>
 <body>
@@ -54,6 +54,7 @@
       <a href="#zugang">Preise</a>
       <a href="#fragen">Fragen</a>
     </nav>
+    <a class="login" href="/anmelden">Anmelden</a>
     <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menü</button>
   </div>
 </header>
@@ -73,7 +74,7 @@
         </div>
       </div>
       <div class="phone-box" data-phone>
-        <div class="phone"><div class="screens" tabindex="0" role="group" aria-label="Ansichten aus der App, seitlich blättern"><img src="assets/img/app/tel-interview.webp" width="780" height="1688" decoding="async" fetchpriority="high" data-name="Das Interview" alt="Interview in BookArchitect auf dem Smartphone: Die App rechnet nach und fragt, ob die Hauptfigur 1968 acht, neun oder zehn Jahre alt war."><img src="assets/img/app/tel-lektorat.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Das Lektorat" alt="Lektorat in BookLector: mehrere Vorschläge mit Begründung, jeweils zum Annehmen oder Ablehnen."><img src="assets/img/app/tel-satz.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Der Buchsatz" alt="Buchvorschau in BookLector: die gesetzte erste Seite von Kapitel 6, Nachts um drei im Rheiderland."><img src="assets/img/app/tel-umschlag.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Der Umschlag" alt="Umschlag in BookLector: Junge oder Deern?, Lebenserinnerungen einer Hebamme aus dem Rheiderland, mit einem Hof bei Nacht."></div></div>
+        <div class="phone"><div class="screens" tabindex="0" role="group" aria-label="Ansichten aus der App, seitlich blättern"><img src="assets/img/app/tel-interview.webp" width="780" height="1688" decoding="async" fetchpriority="high" data-name="Das Interview" alt="Interview in BookArchitect auf dem Smartphone: Die App rechnet nach und fragt, ob die Hauptfigur 1968 acht, neun oder zehn Jahre alt war."><img src="assets/img/app/tel-lektorat.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Das Lektorat" alt="Lektorat in BookLector: mehrere Vorschläge mit Begründung, jeweils zum Annehmen oder Ablehnen."><img src="assets/img/app/tel-satz.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Der Buchsatz" alt="Buchvorschau in BookLector: die gesetzte erste Seite von Kapitel 6, Nachts um drei im Rheiderland."><img src="assets/img/app/tel-motiv.webp" width="780" height="1688" decoding="async" loading="lazy" data-name="Der Umschlag" alt="Umschlag in BookLector: Junge oder Deern?, Lebenserinnerungen einer Hebamme aus dem Rheiderland, mit einem Leuchtturm bei Nacht."></div></div>
         <div class="phone-nav">
           <button type="button" data-step="-1" aria-label="Vorige Ansicht"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500L8 12l6.500 6.500"/></svg></button>
           <p aria-live="polite"><b>Das Interview</b><span>1 von 4</span></p>
@@ -154,6 +155,7 @@
         <li><span class="n" aria-hidden="true">4</span><h3>Lektorat</h3><p>Die KI schlägt vor, du entscheidest über jede Änderung.</p><p class="entry">Manuskript schon fertig? Dann steigst du hier ein, auch ohne Buchbibel.</p><span class="by">BookLector</span></li>
         <li><span class="n" aria-hidden="true">5</span><h3>Fertiges Buch</h3><p>Gesetzt, mit Umschlag und allen Dateien. Bereit zum Hochladen.</p><p class="entry">Für Amazon KDP, epubli und andere Shops.</p><span class="by">BookLector</span></li>
       </ol>
+      <div class="actions more"><a class="btn" href="/bookarchitect">BookArchitect im Detail</a><a class="btn" href="/booklector">BookLector im Detail</a></div>
     </div>
   </section>
 
@@ -207,11 +209,11 @@
       <ul class="made-grid" role="list">
         <li class="made">
           <div class="frame"><img src="assets/img/app/seite.webp" width="600" height="928" loading="lazy" decoding="async" alt="Gesetzte Buchseite mit dem Beginn von Kapitel 6, Nachts um drei im Rheiderland."></div>
-          <div class="made-text"><p class="when">Buchsatz</p><h3>Blättern, bevor gedruckt wird</h3><p>Aus der geprüften Fassung entsteht ein gesetztes Buch. Beim Druck-PDF achtet BookLector auf saubere Seitenumbrüche.</p><ul class="facts stack" role="list"><li>Formate für KDP, epubli und Draft2Digital, dazu A5 und 13,5&nbsp;×&nbsp;21,5&nbsp;cm</li><li>E&#8209;Book als EPUB&nbsp;2 und EPUB&nbsp;3</li><li>Titelei, Impressum und ISBN-Prüfung</li><li>Eigene Bilder mit Quelle, Quellenverzeichnis nach Bedarf</li></ul></div>
+          <div class="made-text"><p class="when">Buchsatz</p><h3>Blättern, bevor gedruckt wird</h3><p>Aus der geprüften Fassung entsteht ein gesetztes Buch. Beim Druck-PDF achtet BookLector auf saubere Seitenumbrüche.</p><ul class="facts stack" role="list"><li>Formate für KDP, epubli und Draft2Digital, für Tredition und Druckereien A5 und 13,5&nbsp;×&nbsp;21,5&nbsp;cm</li><li>E&#8209;Book als EPUB&nbsp;2 und EPUB&nbsp;3</li><li>Titelei, Impressum und ISBN-Prüfung</li><li>Eigene Bilder mit Quelle, Quellenverzeichnis nach Bedarf</li></ul></div>
         </li>
         <li class="made">
-          <div class="frame"><img src="assets/img/app/umschlagbild.webp" width="640" height="1022" loading="lazy" decoding="async" alt="Umschlag von Junge oder Deern?, Lebenserinnerungen einer Hebamme aus dem Rheiderland: ein Hof bei Nacht, in dem ein Fenster leuchtet."></div>
-          <div class="made-text"><p class="when">Umschlag</p><h3>Vorderseite, Rücken und Rückseite</h3><p>Du wählst eine Vorlage und Farben und lädst ein Motiv hoch oder lässt es von einer KI erzeugen. Für KDP passt BookLector den Buchrücken an dein Buch an.</p><ul class="facts stack" role="list"><li>Druckumschlag als PDF, Titelbild fürs E&#8209;Book</li><li>Eigener Umschlag? BookLector prüft die Maße</li></ul></div>
+          <div class="frame"><img src="assets/img/app/umschlag-leuchtturm.webp" width="594" height="950" loading="lazy" decoding="async" alt="Umschlag von Junge oder Deern?, Lebenserinnerungen einer Hebamme aus dem Rheiderland, mit einem Leuchtturm bei Nacht."></div>
+          <div class="made-text"><p class="when">Umschlag</p><h3>Vorderseite, Rücken und Rückseite</h3><p>Du wählst eines von 14 gezeichneten Motiven und passt die Farben an, oder du lädst ein eigenes Motiv hoch. Für KDP passt BookLector den Buchrücken an dein Buch an.</p><ul class="facts stack" role="list"><li>Druckumschlag als PDF, Titelbild fürs E&#8209;Book</li><li>Eigener Umschlag? BookLector prüft die Maße</li></ul></div>
         </li>
         <li class="made">
           <div class="frame"><img src="assets/img/app/paketwahl.webp" width="1010" height="432" loading="lazy" decoding="async" alt="Auswahl der Druckausgaben und Formate für das Veröffentlichungspaket."></div>
@@ -264,35 +266,35 @@
       </div>
       <div class="tabpanel" role="tabpanel" id="preise-suite" aria-labelledby="tab-suite">
         <h3 class="panel-title">Libravo Suite <span>BookArchitect + BookLector zusammen</span></h3>
-        <p class="small pool">Ein gemeinsames Credit-Guthaben für beide Werkzeuge. Du teilst es frei ein oder nutzt es ganz für BookArchitect oder ganz für BookLector. 1&nbsp;Credit = 1&nbsp;Wort.</p>
+        <p class="small pool">Ein gemeinsames Credit-Guthaben für beide Werkzeuge. Du teilst es frei ein oder nutzt es ganz für BookArchitect oder ganz für BookLector.</p>
         <ul class="plans" role="list">
           <li>
             <h4>Starter &amp; Solo</h4><p class="for">Für dein erstes Buch</p>
             <p class="price">99&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="suite_starter" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20Libravo%20Suite%2C%20Starter%20%26%20Solo" aria-label="Zugang anfragen: Libravo Suite, Starter &amp; Solo">Zugang anfragen</a>
-            <p class="words"><b>100.000 Credits</b>frei einteilbar,<br>etwa 1 bis 2&nbsp;Bücher im Monat</p>
+            <p class="words"><b>100.000 Credits</b>frei einteilbar,<br>etwa 1 bis 2&nbsp;Romane oder 1&nbsp;kurze Biografie im Monat</p>
             <ul role="list"><li>1 Zugang</li><li>Vom Interview bis zum veröffentlichungsreifen Buch</li></ul></li>
           <li class="pick"><span class="badge">Unsere Empfehlung</span>
             <h4>Pro &amp; Vielschreiber</h4><p class="for">Für regelmäßige Veröffentlichungen</p>
             <p class="price">249&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn solid plan-cta" data-plan="suite_pro" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20Libravo%20Suite%2C%20Pro%20%26%20Vielschreiber" aria-label="Zugang anfragen: Libravo Suite, Pro &amp; Vielschreiber">Zugang anfragen</a>
-            <p class="words"><b>270.000 Credits</b>frei einteilbar,<br>etwa 3 bis 5&nbsp;Bücher</p>
+            <p class="words"><b>270.000 Credits</b>frei einteilbar,<br>etwa 2 bis 5&nbsp;Romane oder 1 bis 3&nbsp;Biografien</p>
             <ul role="list"><li>2 Zugänge</li><li>Vom Interview bis zum veröffentlichungsreifen Buch</li><li>Vorrang in BookArchitect</li></ul></li>
           <li>
             <h4>Agentur &amp; Kleinverlag</h4><p class="for">Für Teams mit mehreren Kunden</p>
             <p class="price">599&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="suite_agentur" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20Libravo%20Suite%2C%20Agentur%20%26%20Kleinverlag" aria-label="Zugang anfragen: Libravo Suite, Agentur &amp; Kleinverlag">Zugang anfragen</a>
-            <p class="words"><b>700.000 Credits</b>frei einteilbar,<br>etwa 6 bis 10&nbsp;Bücher</p>
+            <p class="words"><b>700.000 Credits</b>frei einteilbar,<br>etwa 7 bis 14&nbsp;Romane oder 4 bis 9&nbsp;Biografien</p>
             <ul role="list"><li>5 Zugänge</li><li>Vorrang in BookArchitect</li><li>White-Label: BookArchitect mit deinem Logo und deinen Farben, Bücher ohne Libravo-Vermerk</li></ul></li>
           <li>
             <h4>Verlag Enterprise</h4><p class="for">Für ein ganzes Programm</p>
             <p class="price">1.290&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="suite_enterprise" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20Libravo%20Suite%2C%20Verlag%20Enterprise" aria-label="Zugang anfragen: Libravo Suite, Verlag Enterprise">Zugang anfragen</a>
-            <p class="words"><b>1.600.000 Credits</b>frei einteilbar,<br>bis zu 30&nbsp;Bücher</p>
+            <p class="words"><b>1.600.000 Credits</b>frei einteilbar,<br>etwa 17 bis 34&nbsp;Romane oder 10 bis 21&nbsp;Biografien</p>
             <ul role="list"><li>Zugänge ohne Obergrenze</li><li>Vorrang in BookArchitect</li><li>White-Label wie im Agenturtarif</li><li>Persönlicher Support</li></ul></li>
         </ul>
       </div>
@@ -304,28 +306,28 @@
             <p class="price">59&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="architect_starter" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20BookArchitect%20einzeln%2C%20Starter%20%26%20Solo" aria-label="Zugang anfragen: BookArchitect einzeln, Starter &amp; Solo">Zugang anfragen</a>
-            <p class="words"><b>50.000 Credits</b>etwa 1 bis 2&nbsp;Bücher im Monat</p>
+            <p class="words"><b>50.000 Credits</b>etwa 1 bis 2&nbsp;Romane oder 1&nbsp;kurze Biografie im Monat</p>
             <ul role="list"><li>1 Zugang</li><li>Interview, Buchbibel, Produktionssystem</li></ul></li>
           <li>
             <h4>Pro &amp; Vielschreiber</h4><p class="for">Für regelmäßige Veröffentlichungen</p>
             <p class="price">139&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="architect_pro" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20BookArchitect%20einzeln%2C%20Pro%20%26%20Vielschreiber" aria-label="Zugang anfragen: BookArchitect einzeln, Pro &amp; Vielschreiber">Zugang anfragen</a>
-            <p class="words"><b>135.000 Credits</b>etwa 3 bis 5&nbsp;Bücher</p>
+            <p class="words"><b>135.000 Credits</b>etwa 3 bis 6&nbsp;Romane oder 1 bis 2&nbsp;Biografien</p>
             <ul role="list"><li>2 Zugänge</li><li>Interview, Buchbibel, Produktionssystem</li><li>Vorrang in BookArchitect</li></ul></li>
           <li>
             <h4>Agentur &amp; Kleinverlag</h4><p class="for">Für Teams mit mehreren Kunden</p>
             <p class="price">329&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="architect_agentur" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20BookArchitect%20einzeln%2C%20Agentur%20%26%20Kleinverlag" aria-label="Zugang anfragen: BookArchitect einzeln, Agentur &amp; Kleinverlag">Zugang anfragen</a>
-            <p class="words"><b>350.000 Credits</b>etwa 6 bis 10&nbsp;Bücher</p>
+            <p class="words"><b>350.000 Credits</b>etwa 7 bis 15&nbsp;Romane oder 3 bis 7&nbsp;Biografien</p>
             <ul role="list"><li>5 Zugänge</li><li>Interview, Buchbibel, Produktionssystem</li><li>Vorrang in BookArchitect</li><li>White-Label: eigenes Logo, eigene Farben</li></ul></li>
           <li>
             <h4>Verlag Enterprise</h4><p class="for">Für ein ganzes Programm</p>
             <p class="price">699&nbsp;€<span>/ Monat</span></p>
             <p class="first">3&nbsp;Monate Mindestlaufzeit, danach monatlich kündbar</p>
             <a class="btn plan-cta" data-plan="architect_enterprise" href="mailto:info@libravo.de?subject=Zugang%20anfragen%3A%20BookArchitect%20einzeln%2C%20Verlag%20Enterprise" aria-label="Zugang anfragen: BookArchitect einzeln, Verlag Enterprise">Zugang anfragen</a>
-            <p class="words"><b>800.000 Credits</b>bis zu 30&nbsp;Bücher</p>
+            <p class="words"><b>800.000 Credits</b>etwa 18 bis 36&nbsp;Romane oder 8 bis 16&nbsp;Biografien</p>
             <ul role="list"><li>Zugänge ohne Obergrenze</li><li>Interview, Buchbibel, Produktionssystem</li><li>Vorrang in BookArchitect</li><li>White-Label: eigenes Logo, eigene Farben</li><li>Persönlicher Support</li></ul></li>
         </ul>
       </div>
@@ -362,7 +364,7 @@
             <ul role="list"><li>Zugänge ohne Obergrenze</li><li>Lektorat, Buchsatz, Umschlag, Veröffentlichungspaket</li><li>Bücher ohne Libravo-Vermerk</li><li>Persönlicher Support</li></ul></li>
         </ul>
       </div>
-      <p class="small tax">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. 1&nbsp;Credit = 1&nbsp;Wort. Das Kontingent kommt jeden Monat neu dazu, Übriges wird bis zum Doppelten übertragen. Gerechnet mit Büchern von 25.000 bis 50.000 Wörtern, in der Suite durch beide Werkzeuge. Nutzt du nur eines davon, reicht es für mehr. Nicht enthalten ist das bezahlte Claude-Abo, mit dem du dein Manuskript schreiben lässt.</p>
+      <p class="small tax">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Im Interview zählt ein Wort 2&nbsp;Credits, im Lektorat 1&nbsp;Credit, im reinen Korrektorat einen halben. Das Kontingent kommt jeden Monat neu dazu, Übriges wird bis zum Doppelten übertragen. Gerechnet mit Büchern von 25.000 bis 50.000 Wörtern, in der Suite durch beide Werkzeuge, und mit dem Mindestumfang des Interviews. Nutzt du nur eines davon, reicht es für mehr. Nicht enthalten ist das bezahlte Claude-Abo, mit dem du dein Manuskript schreiben lässt.</p>
 
       <ol class="checkout" role="list">
         <li><b>Tarif wählen</b>Der Knopf öffnet eine E-Mail mit deinem Tarif.</li>
@@ -371,11 +373,11 @@
       </ol>
 
       <dl class="terms">
-        <div><dt>Was ein Credit ist</dt><dd>1&nbsp;Credit ist 1&nbsp;Wort. Gezählt wird nur, was du eingibst: deine Antworten im Interview und die Wörter deines Manuskripts, je Lektoratslauf. Buchbibel und Produktionssystem kosten keine Credits.</dd></div>
+        <div><dt>Was ein Credit ist</dt><dd>Damit bezahlst du, was du eingibst. Jedes Wort deiner Antworten im Interview zählt 2&nbsp;Credits, jedes Wort deines Manuskripts 1&nbsp;Credit je Lektoratslauf. Buchbibel und Produktionssystem kosten keine Credits.</dd></div>
         <div><dt>Nur Korrektorat?</dt><dd>Das reine Korrektorat verbraucht halb so viele Credits wie das Lektorat: bei 50.000&nbsp;Wörtern also 25.000. Das gilt ohne die Zusatzoptionen Humanisierung und Inhaltsprüfung.</dd></div>
-        <div><dt>Was ein Buch braucht</dt><dd>Beispiel mit 50.000 Wörtern: rund 50.000 Credits fürs Lektorat, dazu das Interview. Bei einem Roman sind das etwa 22.000, bei einer Biografie etwa 50.000, weil dort nichts erfunden werden darf.</dd></div>
+        <div><dt>Was ein Buch braucht</dt><dd>Beispiel mit 50.000 Wörtern: rund 50.000 Credits fürs Lektorat, dazu das Interview. Bei einem Roman sind das ab etwa 44.000 Credits, bei einer Biografie ab etwa 100.000, weil dort nichts erfunden werden darf. Erzählst du mehr, brauchst du mehr.</dd></div>
         <div><dt>Nicht verbraucht?</dt><dd>Übrige Credits gehen in den nächsten Monat mit, bis zum Doppelten deines Monatskontingents.</dd></div>
-        <div><dt>Mehr gebraucht?</dt><dd>Zusatzpaket mit 100.000 Credits für 99&nbsp;€ in der Suite, 50.000 für 49&nbsp;€ beim einzelnen Werkzeug.</dd></div>
+        <div><dt>Mehr gebraucht?</dt><dd>Zu deinem Abo buchst du ein Zusatzpaket: 100.000 Credits für 99&nbsp;€ in der Suite, 50.000 für 49&nbsp;€ beim einzelnen Werkzeug. Du zahlst einmalig, es gilt bis zum Ende des Abos.</dd></div>
         <div><dt>Jährlich zahlen</dt><dd>10 Monate zahlen, 12 Monate nutzen. Die Laufzeit beträgt dann 12 statt 3 Monate. Wählbar bei der Bestellung.</dd></div>
       </dl>
     </div>
@@ -397,10 +399,10 @@
         <details><summary>Wer schreibt das Manuskript?</summary><p>Du selbst, dein Ghostwriter oder Claude, der KI-Assistent von Anthropic. BookArchitect liefert dafür Buchbibel und Produktionssystem. Für Claude brauchst du ein eigenes, bezahltes Abo, zum Beispiel Pro. Es ist nicht im Preis enthalten.</p></details>
         <details><summary>Ersetzt BookLector ein menschliches Lektorat?</summary><p>Nein. BookLector schlägt Änderungen vor, die Entscheidung bleibt bei dir. Für Verlagsprojekte lohnt sich zusätzlich ein menschlicher Blick auf die Endfassung.</p></details>
         <details><summary>Nehmen alle Shops Bücher an, an denen KI mitgeschrieben hat?</summary><p>Nein, jeder Anbieter hat eigene Regeln. Amazon KDP will beim Hochladen wissen, ob Text, Bilder oder Übersetzung von einer KI stammen, auch wenn du sie danach stark überarbeitet hast. Draft2Digital lehnt Bücher ab, die ganz von einer KI kommen und nicht gründlich von einem Menschen überarbeitet wurden. Andere Anbieter können strenger sein. Lies die Regeln, bevor du dich entscheidest, und plane Zeit ein, dein Manuskript selbst zu überarbeiten.</p></details>
-        <details><summary>Wer sieht meine Texte?</summary><p>Deine Texte gehören dir. Gespeichert wird auf Servern in der EU, hochgeladene Dateien zusätzlich verschlüsselt. Für Interview, Auswertung und Lektorat gehen Texte an Anthropic in den USA. Anthropic darf sie laut seinen Geschäftsbedingungen nicht zum Training von KI-Modellen verwenden. Lässt du ein Umschlagmotiv erzeugen, geht die Bildbeschreibung an Black Forest Labs. Die Datenschutzhinweise der App bekommst du vor der ersten Nutzung.</p></details>
+        <details><summary>Wer sieht meine Texte?</summary><p>Deine Texte gehören dir. Gespeichert wird auf Servern in der EU, hochgeladene Dateien zusätzlich verschlüsselt. Für Interview, Auswertung und Lektorat gehen Texte an Anthropic in den USA. Anthropic darf sie laut seinen Geschäftsbedingungen nicht zum Training von KI-Modellen verwenden. Lässt du ein Umschlagmotiv erzeugen, geht die Bildbeschreibung an Black Forest Labs. Sicherungskopien liegen zusätzlich auf einem zugangsgeschützten Rechner des Betreibers. Löschst du etwas, bleibt es in den Sicherungen in der Regel noch bis zu vier Wochen. Die Datenschutzhinweise der App bekommst du vor der ersten Nutzung.</p></details>
         <details><summary>Welche Formate und Sprachen gibt es?</summary><p>PDF für den Druck, EPUB&nbsp;2 und EPUB&nbsp;3 für E&#8209;Books sowie DOCX, auf Wunsch auch ODT, RTF oder HTML. Hochladen kannst du DOCX, Markdown und Text. BookLector bearbeitet deutsche und englische Manuskripte, die Bedienung ist deutsch. Bücher übersetzen kann Libravo derzeit nicht.</p></details>
         <details><summary>Kann ich Bilder und Quellen einfügen?</summary><p>Ja. Eigene Bilder lädst du in BookLector hoch. Gibst du eine Quelle an, steht sie klein unter dem Bild. Kurz vor dem Abschluss kannst du ein Quellenverzeichnis eintragen, das hinten ans Buch kommt. Brauchst du keins, wählst du „Ich habe keine Quellen“ oder überspringst den Schritt. Bilder für den Innenteil erzeugt BookLector nicht.</p></details>
-        <details><summary>Lädt BookLector mein Buch bei der Plattform hoch?</summary><p>Nein. Du erhältst die Dateien für KDP, epubli oder Draft2Digital samt Anleitung und lädst sie in deinem eigenen Konto hoch.</p></details>
+        <details><summary>Lädt BookLector mein Buch bei der Plattform hoch?</summary><p>Nein. Du erhältst die Dateien für Amazon KDP, epubli, Tolino Media, Tredition oder Draft2Digital samt Anleitung und lädst sie in deinem eigenen Konto hoch.</p></details>
         <details><summary>Wie kündige ich?</summary><p>In der App unter „Abo &amp; Tarif“ oder ohne Anmeldung über „Verträge hier kündigen“. Bei monatlicher Zahlung endet der Vertrag nach der Mindestlaufzeit jeweils zum Ende des laufenden Vertragsmonats.</p></details>
       </div>
     </div>
@@ -441,6 +443,11 @@
 <footer class="foot dark">
   <div class="wrap">
     <span class="brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>Libravo</span>
+    <nav aria-label="Produkte">
+      <a href="/bookarchitect">BookArchitect</a>
+      <a href="/booklector">BookLector</a>
+      <a href="/einblicke">Einblicke</a>
+    </nav>
     <nav aria-label="Rechtliches">
       <a href="/impressum">Impressum</a>
       <a href="/datenschutz">Datenschutz</a>
