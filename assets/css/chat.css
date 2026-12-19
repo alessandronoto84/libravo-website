@@ -1,0 +1,35 @@
+/* Chat-Assistent. Farben und Maße nur über die Rollen aus site.css */
+.chat-open{position:fixed;z-index:60;right:max(var(--s5),env(safe-area-inset-right));bottom:max(var(--s5),env(safe-area-inset-bottom));min-height:48px;padding:12px 20px;border:1px solid var(--paper);border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 .95rem/1.2 var(--f-body);box-shadow:var(--shadow);cursor:pointer}
+.chat-open:hover{background:var(--btn-hover)}
+.chat-open:focus-visible{outline:3px solid var(--night);outline-offset:0;box-shadow:0 0 0 6px var(--paper)}
+.chat-open[hidden],.chat[hidden],.chat-chips[hidden]{display:none}
+.chat{padding:0;position:fixed;z-index:70;right:var(--s5);bottom:var(--s5);display:flex;flex-direction:column;width:400px;height:min(640px,calc(100vh - 2*var(--s5)));height:min(640px,calc(100dvh - 2*var(--s5)));background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r-card);box-shadow:0 24px 64px -16px rgba(0,0,0,.55);overflow:hidden}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s3) var(--s4) var(--s3) var(--s5)}
+.chat-head h2{font-size:1.5rem}
+.chat-close{min-height:44px;padding:0 var(--s3);border:1px solid var(--line2);border-radius:var(--r-btn);background:transparent;color:var(--ink);font:600 .86rem/1 var(--f-body);cursor:pointer}
+.chat-close:hover{border-color:var(--accent)}
+.chat-log{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4)}
+.chat-log:focus-visible{outline-offset:-3px}
+.chat-msg{flex:none;max-width:88%;padding:var(--s3) var(--s4);border-radius:var(--r-card);line-height:1.5;overflow-wrap:anywhere}
+.chat-msg>*+p,.chat-msg>*+ul{margin-top:var(--s2)}
+.chat-msg>.sr+p,.chat-msg>.sr+ul{margin-top:0}
+.chat-msg ul{padding-left:1.15em}
+.chat-msg b{font-weight:600}
+.chat-msg.ki{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}
+.chat-msg.du{align-self:flex-end;background:var(--night);color:var(--paper)}
+.chat-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chat-chips button{min-height:44px;padding:8px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--surface);color:var(--ink);font:400 .92rem/1.3 var(--f-body);text-align:left;cursor:pointer}
+.chat-chips button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.chat-form{display:flex;align-items:flex-end;gap:var(--s2);padding:var(--s3) var(--s4) var(--s2);border-top:1px solid var(--line)}
+.chat-form textarea{flex:1 1 auto;min-width:0;min-height:46px;max-height:120px;padding:10px 12px;resize:none;border:1px solid var(--muted);border-radius:var(--r-btn);background:var(--surface);color:var(--ink);font:400 1rem/1.5 var(--f-body)}
+.chat-form textarea::placeholder{color:var(--muted);opacity:1}
+.chat-form .btn{min-height:46px}
+.chat-note{padding:0 var(--s4) max(var(--s3),env(safe-area-inset-bottom));font-size:.8rem;line-height:1.4;color:var(--muted)}
+@media (max-width:640px){
+  .chat{inset:0;width:auto;height:auto;border:0;border-radius:0;padding-top:env(safe-area-inset-top)}
+  .chat-an body{overflow:hidden}
+  .chat-open{right:var(--s4);bottom:max(var(--s4),env(safe-area-inset-bottom))}
+}
+@media print{.chat,.chat-open{display:none}}
+.chat-hier{margin-top:var(--s5)}
+.chat-hier[hidden]{display:none}
