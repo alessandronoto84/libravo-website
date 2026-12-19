@@ -21,10 +21,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=24">
+<link rel="stylesheet" href="assets/css/site.css?v=25">
 <link rel="stylesheet" href="assets/css/chat.css?v=1">
 <script src="assets/js/site.js?v=7" defer></script>
-<script src="assets/js/chat-wissen.js?v=9" defer></script>
+<script src="assets/js/chat-wissen.js?v=11" defer></script>
 <script src="assets/js/chat.js?v=1" defer></script>
 </head>
 <body>
@@ -155,7 +155,7 @@
         <li><span class="n" aria-hidden="true">4</span><h3>Lektorat</h3><p>Die KI schlägt vor, du entscheidest über jede Änderung.</p><p class="entry">Manuskript schon fertig? Dann steigst du hier ein, auch ohne Buchbibel.</p><span class="by">BookLector</span></li>
         <li><span class="n" aria-hidden="true">5</span><h3>Fertiges Buch</h3><p>Gesetzt, mit Umschlag und allen Dateien. Bereit zum Hochladen.</p><p class="entry">Für Amazon KDP, epubli und andere Shops.</p><span class="by">BookLector</span></li>
       </ol>
-      <div class="actions more"><a class="btn" href="/bookarchitect">BookArchitect im Detail</a><a class="btn" href="/booklector">BookLector im Detail</a></div>
+      <div class="actions more"><a class="btn" href="/bookarchitect">BookArchitect im Detail</a><a class="btn" href="/booklector">BookLector im Detail</a><a class="btn" href="/uebersetzung">BookTranslator (bald)</a></div>
     </div>
   </section>
 
@@ -224,6 +224,25 @@
     </div>
   </section>
 
+  <!-- BookTranslator: angekündigt, noch nicht buchbar -->
+  <section class="alt" id="uebersetzung" aria-labelledby="ueb-title">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Bald verfügbar</span>
+        <h2 id="ueb-title">Danach <em>in weiteren Sprachen</em></h2>
+        <hr class="rule">
+        <p class="lead">BookTranslator wird das dritte Werkzeug von Libravo. Es soll fertige Bücher aus dem Deutschen und ins Deutsche übersetzen.</p>
+      </div>
+      <ul class="chips" role="list"><li>Englisch</li><li>Französisch</li><li>Spanisch</li><li>Italienisch</li><li>Russisch</li></ul>
+      <ul class="who" role="list">
+        <li><h3>Das ganze Buch im Blick</h3><p>Figuren, Orte und wiederkehrende Gegenstände sollen vom ersten bis zum letzten Kapitel gleich heißen.</p></li>
+        <li><h3>Am Original geprüft</h3><p>Nach dem Übersetzen wird jeder Absatz noch einmal neben dem Original gelesen. Unsichere Stellen stehen in einem eigenen Bericht.</p></li>
+        <li><h3>Mit oder ohne Abo</h3><p>Geplant ist BookTranslator als Teil der Suite und als Einzelkauf pro Buch, ab&nbsp;109&nbsp;€.</p></li>
+      </ul>
+      <div class="actions more"><a class="btn solid" href="/uebersetzung">Zur Warteliste</a><a class="btn" href="#preise-translator" data-tab="tab-translator">Geplante Preise</a></div>
+    </div>
+  </section>
+
   <!-- Für wen -->
   <section id="fuer-wen" aria-labelledby="wer-title">
     <div class="wrap">
@@ -263,6 +282,7 @@
         <button class="tab" role="tab" type="button" id="tab-suite" aria-controls="preise-suite" aria-selected="true"><b>Libravo Suite</b><small>Beide Werkzeuge, ab 19&nbsp;€ im Monat günstiger</small></button>
         <button class="tab" role="tab" type="button" id="tab-architect" aria-controls="preise-architect" aria-selected="false" tabindex="-1"><b>BookArchitect einzeln</b><small>Interview, Buchbibel, Produktionssystem</small></button>
         <button class="tab" role="tab" type="button" id="tab-lector" aria-controls="preise-lector" aria-selected="false" tabindex="-1"><b>BookLector einzeln</b><small>Lektorat und Buchsatz</small></button>
+        <button class="tab" role="tab" type="button" id="tab-translator" aria-controls="preise-translator" aria-selected="false" tabindex="-1"><b>BookTranslator</b><small>Übersetzung, bald verfügbar</small></button>
       </div>
       <div class="tabpanel" role="tabpanel" id="preise-suite" aria-labelledby="tab-suite">
         <h3 class="panel-title">Libravo Suite <span>BookArchitect + BookLector zusammen</span></h3>
@@ -364,6 +384,30 @@
             <ul role="list"><li>Zugänge ohne Obergrenze</li><li>Lektorat, Buchsatz, Umschlag, Veröffentlichungspaket</li><li>Bücher ohne Libravo-Vermerk</li><li>Persönlicher Support</li></ul></li>
         </ul>
       </div>
+      <div class="tabpanel" role="tabpanel" id="preise-translator" aria-labelledby="tab-translator">
+        <h3 class="panel-title">BookTranslator <span>Übersetzung ganzer Bücher, bald verfügbar</span></h3>
+        <p class="small pool"><b>Geplante Preise, noch nicht buchbar.</b> Bis zum Start können sie sich ändern.</p>
+        <ul class="plans kurz" role="list">
+          <li>
+            <h4>Bis 30.000&nbsp;Wörter</h4>
+            <p class="price planned">109&nbsp;€<span>/ Buch</span></p>
+            <p class="first">Eine Sprache, einmalig, ohne Abo</p></li>
+          <li>
+            <h4>Bis 60.000&nbsp;Wörter</h4>
+            <p class="price planned">199&nbsp;€<span>/ Buch</span></p>
+            <p class="first">Eine Sprache, einmalig, ohne Abo</p></li>
+          <li>
+            <h4>Bis 90.000&nbsp;Wörter</h4>
+            <p class="price planned">279&nbsp;€<span>/ Buch</span></p>
+            <p class="first">Eine Sprache, einmalig, ohne Abo</p></li>
+          <li>
+            <h4>Bis 130.000&nbsp;Wörter</h4>
+            <p class="price planned">399&nbsp;€<span>/ Buch</span></p>
+            <p class="first">Eine Sprache, einmalig, ohne Abo</p></li>
+        </ul>
+        <p class="small suite-note">In der Suite soll die Übersetzung aus deinem Guthaben bezahlt werden: 2&nbsp;Credits je Wort des Originals in der Stufe Standard, 3&nbsp;Credits in der Stufe Professional mit dem stärkeren KI-Modell. Der Einzelkauf enthält Professional.</p>
+        <div class="actions"><a class="btn solid" href="/uebersetzung">Zur Warteliste</a></div>
+      </div>
       <p class="small tax">Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Im Interview zählt ein Wort 2&nbsp;Credits (mit Opus 3), im Lektorat 1&nbsp;Credit, im reinen Korrektorat einen halben. Das Kontingent kommt jeden Monat neu dazu, Übriges wird bis zum Doppelten übertragen. Gerechnet mit Büchern von 25.000 bis 50.000 Wörtern, in der Suite durch beide Werkzeuge, und mit dem Mindestumfang des Interviews. Nutzt du nur eines davon, reicht es für mehr. Nicht enthalten ist das bezahlte Claude-Abo, mit dem du dein Manuskript schreiben lässt.</p>
 
       <ol class="checkout" role="list">
@@ -400,7 +444,7 @@
         <details><summary>Ersetzt BookLector ein menschliches Lektorat?</summary><p>Nein. BookLector schlägt Änderungen vor, die Entscheidung bleibt bei dir. Für Verlagsprojekte lohnt sich zusätzlich ein menschlicher Blick auf die Endfassung.</p></details>
         <details><summary>Nehmen alle Shops Bücher an, an denen KI mitgeschrieben hat?</summary><p>Nein, jeder Anbieter hat eigene Regeln. Amazon KDP will beim Hochladen wissen, ob Text, Bilder oder Übersetzung von einer KI stammen, auch wenn du sie danach stark überarbeitet hast. Draft2Digital lehnt Bücher ab, die ganz von einer KI kommen und nicht gründlich von einem Menschen überarbeitet wurden. Andere Anbieter können strenger sein. Lies die Regeln, bevor du dich entscheidest, und plane Zeit ein, dein Manuskript selbst zu überarbeiten.</p></details>
         <details><summary>Wer sieht meine Texte?</summary><p>Deine Texte gehören dir. Gespeichert wird auf Servern in der EU, hochgeladene Dateien zusätzlich verschlüsselt. Für Interview, Auswertung und Lektorat gehen Texte an Anthropic in den USA. Anthropic darf sie laut seinen Geschäftsbedingungen nicht zum Training von KI-Modellen verwenden. Lässt du ein Umschlagmotiv erzeugen, geht die Bildbeschreibung an Black Forest Labs. Sicherungskopien liegen zusätzlich auf einem zugangsgeschützten Rechner des Betreibers. Löschst du etwas, bleibt es in den Sicherungen in der Regel noch bis zu vier Wochen. Die Datenschutzhinweise der App bekommst du vor der ersten Nutzung.</p></details>
-        <details><summary>Welche Formate und Sprachen gibt es?</summary><p>PDF für den Druck, EPUB&nbsp;2 und EPUB&nbsp;3 für E&#8209;Books sowie DOCX, auf Wunsch auch ODT, RTF oder HTML. Hochladen kannst du DOCX, Markdown und Text. BookLector bearbeitet deutsche und englische Manuskripte, die Bedienung ist deutsch. Bücher übersetzen kann Libravo noch nicht, wir arbeiten daran: <a href="/uebersetzung">zur Warteliste</a>.</p></details>
+        <details><summary>Welche Formate und Sprachen gibt es?</summary><p>PDF für den Druck, EPUB&nbsp;2 und EPUB&nbsp;3 für E&#8209;Books sowie DOCX, auf Wunsch auch ODT, RTF oder HTML. Hochladen kannst du DOCX, Markdown und Text. BookLector bearbeitet deutsche und englische Manuskripte, die Bedienung ist deutsch. Bücher übersetzen kann Libravo noch nicht. Dafür bauen wir BookTranslator: <a href="/uebersetzung">zur Warteliste</a>.</p></details>
         <details><summary>Kann ich Bilder und Quellen einfügen?</summary><p>Ja. Eigene Bilder lädst du in BookLector hoch. Gibst du eine Quelle an, steht sie klein unter dem Bild. Kurz vor dem Abschluss kannst du ein Quellenverzeichnis eintragen, das hinten ans Buch kommt. Brauchst du keins, wählst du „Ich habe keine Quellen“ oder überspringst den Schritt. Bilder für den Innenteil erzeugt BookLector nicht.</p></details>
         <details><summary>Lädt BookLector mein Buch bei der Plattform hoch?</summary><p>Nein. Du erhältst die Dateien für Amazon KDP, epubli, Tolino Media, Tredition oder Draft2Digital samt Anleitung und lädst sie in deinem eigenen Konto hoch.</p></details>
         <details><summary>Wie kündige ich?</summary><p>In der App unter „Abo &amp; Tarif“ oder ohne Anmeldung über „Verträge hier kündigen“. Bei monatlicher Zahlung endet der Vertrag nach der Mindestlaufzeit jeweils zum Ende des laufenden Vertragsmonats.</p></details>
@@ -447,7 +491,7 @@
       <a href="/bookarchitect">BookArchitect</a>
       <a href="/booklector">BookLector</a>
       <a href="/einblicke">Einblicke</a>
-      <a href="/uebersetzung">Übersetzung (bald)</a>
+      <a href="/uebersetzung">BookTranslator (bald)</a>
     </nav>
     <nav aria-label="Rechtliches">
       <a href="/impressum">Impressum</a>
