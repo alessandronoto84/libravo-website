@@ -23,10 +23,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=26">
+<link rel="stylesheet" href="assets/css/site.css?v=28">
 <link rel="stylesheet" href="assets/css/chat.css?v=1">
-<script src="assets/js/site.js?v=8" defer></script>
-<script src="assets/js/chat-wissen.js?v=13" defer></script>
+<script src="assets/js/site.js?v=9" defer></script>
+<script src="assets/js/chat-wissen.js?v=15" defer></script>
 <script src="assets/js/chat.js?v=1" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://libravo.de/einblicke#seite","url":"https://libravo.de/einblicke","name":"Einblicke in BookArchitect und BookLector – Libravo","description":"Originalansichten aus BookArchitect und BookLector: Interview, Zeitleiste, Kapitelplan, Lektorat, Buchsatz, Umschlag und Verkaufstexte.","inLanguage":"de-DE","isPartOf":{"@id":"https://libravo.de/#website"}},{"@type":"Organization","@id":"https://libravo.de/#organisation","name":"Libravo","legalName":"740 Marketing","url":"https://libravo.de/","logo":{"@type":"ImageObject","url":"https://libravo.de/assets/img/libravo-logo.png","width":512,"height":512},"email":"info@libravo.de"},{"@type":"WebSite","@id":"https://libravo.de/#website","url":"https://libravo.de/","name":"Libravo","inLanguage":"de-DE","publisher":{"@id":"https://libravo.de/#organisation"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Libravo","item":"https://libravo.de/"},{"@type":"ListItem","position":2,"name":"Einblicke","item":"https://libravo.de/einblicke"}]}]}</script>
 </head>
@@ -35,17 +35,17 @@
 
 <!-- Liniensymbole, 1.5px, currentColor -->
 <svg width="0" height="0" class="sr" aria-hidden="true" focusable="false">
-  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 11C13 9 9 8.5 4 9.5V25C9 24 13 24.5 16 26.5 19 24.5 23 24 28 25V9.5C23 8.5 19 9 16 11ZM16 11V26.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="23" cy="4.5" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 11C13 9 9 8.5 4 9.5V25C9 24 13 24.5 16 26.5 19 24.5 23 24 28 25V9.5C23 8.5 19 9 16 11ZM16 11V26.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="23" cy="4.5" r="2" fill="#F6F8FC"/></symbol>
 </svg>
 
 <header class="top dark">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Libravo, zur Startseite"><svg aria-hidden="true"><use href="#i-logo"/></svg>Libravo</a>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
-      <a href="/#ablauf">Ablauf</a>
-      <a href="einblicke.html" aria-current="page">Einblicke</a>
-      <a href="/#ergebnis">Ergebnis</a>
-      <a href="/#fuer-wen">Für wen</a>
+      <a href="/bookarchitect">BookArchitect</a>
+      <a href="/booklector">BookLector</a>
+      <a href="/uebersetzung">BookTranslator</a>
+      <a href="/einblicke" aria-current="page">Einblicke</a>
       <a href="/#zugang">Preise</a>
       <a href="/#fragen">Fragen</a>
     </nav>
@@ -61,6 +61,13 @@
       <p class="lead">So fühlt es sich an, mit Libravo an einem Buch zu arbeiten. Fünfzehn Originalansichten, vom ersten Gespräch bis zu den Verkaufstexten.</p>
     </div>
   </section>
+  <div class="tools-bar dark"><div class="wrap"><p>Drei Werkzeuge, ein Weg</p>
+    <ol class="tools" role="list" aria-label="Die drei Werkzeuge von Libravo">
+      <li><a href="/bookarchitect"><span class="n" aria-hidden="true">1</span><span class="tx"><b>BookArchitect</b><span>Interview, Buchbibel und Produktionssystem</span></span></a></li>
+      <li><a href="/booklector"><span class="n" aria-hidden="true">2</span><span class="tx"><b>BookLector</b><span>Lektorat, Buchsatz und Umschlag</span></span></a></li>
+      <li><a href="/uebersetzung"><span class="n" aria-hidden="true">3</span><span class="tx"><b>BookTranslator</b><span>Übersetzung in fünf Sprachen</span></span></a></li>
+    </ol>
+  </div></div>
 
   <section class="alt" id="bookarchitect" aria-labelledby="ba-title">
     <div class="wrap">
@@ -171,7 +178,7 @@
       <a href="/bookarchitect">BookArchitect</a>
       <a href="/booklector">BookLector</a>
       <a href="/einblicke">Einblicke</a>
-      <a href="/uebersetzung">BookTranslator (bald)</a>
+      <a href="/uebersetzung">BookTranslator</a>
     </nav>
     <nav aria-label="Rechtliches">
       <a href="/impressum">Impressum</a>

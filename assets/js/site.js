@@ -73,13 +73,13 @@
   var svg=document.querySelector('.stage');if(!svg)return;
   var NS='http://www.w3.org/2000/svg',btn=document.querySelector('.play'),air=svg.querySelector('.air'),
       li=[].slice.call(document.querySelectorAll('.lanes li')),calm=window.matchMedia('(prefers-reduced-motion:reduce)'),
-      tall=window.matchMedia('(max-width:900px)'),LEN=22.5,
-      WIDE={person:[70,190],phone:[262,190],claude:[462,190],lector:[668,190],book:[862,190],out:[1030,190]},
-      TALL={person:[84,150],phone:[262,150],claude:[84,460],lector:[256,460],book:[84,770],out:[262,770]},
+      tall=window.matchMedia('(max-width:900px)'),LEN=32,
+      WIDE={person:[70,190],phone:[262,190],claude:[462,190],lector:[668,190],book:[862,190],out:[1030,190],trans:[160,545],langs:[535,545],out2:[908,545]},
+      TALL={person:[84,150],phone:[262,150],claude:[84,460],lector:[256,460],book:[84,770],out:[262,770],trans:[84,1120],langs:[262,1120],out2:[174,1420]},
       P=WIDE,st={},q=function(s){return svg.querySelector(s);};
-  ['person','phone','claude','lector','book'].forEach(function(k){st[k]=q('[data-st='+k+']');});
+  ['person','phone','claude','lector','book','trans','langs'].forEach(function(k){st[k]=q('[data-st='+k+']');});
   var waves=svg.querySelectorAll('.voice path'),fix=svg.querySelectorAll('.fix path'),lines=svg.querySelectorAll('.lines path'),pen=q('.pen'),bk=q('.bk'),mic=q('.mic'),
-      glow={person:st.person.querySelector('.glow'),phone:st.phone.querySelector('.glow'),claude:st.claude.querySelector('.glow'),lector:st.lector.querySelector('.glow'),book:st.book.querySelector('.glow')};
+      glow={person:st.person.querySelector('.glow'),phone:st.phone.querySelector('.glow'),claude:st.claude.querySelector('.glow'),lector:st.lector.querySelector('.glow'),book:st.book.querySelector('.glow'),trans:st.trans.querySelector('.glow')};
   function el(n,a,up){var e=document.createElementNS(NS,n);Object.keys(a).forEach(function(k){e.setAttribute(k,a[k]);});if(up)up.appendChild(e);return e;}
   // Dokument mit Schild darüber: genau ein Blatt je Übergabe, damit die Linie ruhig bleibt
   function page(txt,stack){
@@ -92,7 +92,7 @@
     g.style.display='none';air.appendChild(g);return g;
   }
   // kleines Buch, kopiert aus der ersten Plattform-Zeile
-  var outs=[].slice.call(svg.querySelectorAll('.out')),OY=[-81,-35,11,57];
+  var outs=[].slice.call(svg.querySelectorAll('.outs .out')),outs2=[].slice.call(svg.querySelectorAll('.outs2 .out')),trl=svg.querySelectorAll('.tr path'),lb=[].slice.call(svg.querySelectorAll('.lb')),OY=[-81,-35,11,57];
   function oy(n){return P.out[1]+OY[n];}
   function mini(){var g=outs[0].cloneNode(true);g.removeChild(g.querySelector('text'));g.setAttribute('class','mini');g.style.display='none';air.appendChild(g);return g;}
   // Flüge: von, nach, Start, Dauer, Bogenhöhe, Versatz am Start und Ziel
@@ -104,24 +104,30 @@
   doc('Rohmanuskript','claude','lector',9.8,2.4,1);
   doc('Fertiges Manuskript','lector','book',13,2.4,1);
   for(i=0;i<4;i++)F.push({g:mini(),a:'book',out:i,t:16+i*.3,d:1,h:0,o:[64,0],s:.7,keep:1});
-  var ON=[.3,4.2,5.9,8,12,13.2,14,14.8];
+  // Zweiter Weg: Das fertige Buch geht durch die Lücke in die nächste Reihe, wird übersetzt und erscheint weltweit
+  doc('Dein Buch','book','trans',18.8,2.8);F[F.length-1].down=1;
+  doc('Übersetzung','trans','langs',23,1.8);
+  for(i=0;i<4;i++)F.push({g:mini(),a:'langs',out:i,t:26.6+i*.3,d:1,h:0,o:[190,0],s:.7,keep:1,world:1});
+  var ON=[.3,4.2,5.9,8,12,13.2,14,14.8,21.6,23.2,26.6];
   function c(x){return x<0?0:x>1?1:x;}
   function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
   function bump(t,a,b){return c((t-a)/.5)*c((b-t)/.6);}
   function draw(t){
     F.forEach(function(f){
       var u=(t-f.t)/f.d;if(u<=0||u>=1){f.g.style.display='none';return;}
-      var k=ease(u),A=P[f.a],B=f.keep?[P.out[0]-58,oy(f.out)]:[P[f.b][0]+f.e[0],P[f.b][1]+f.e[1]],x0=A[0]+f.o[0],y0=A[1]+f.o[1],x1=B[0],y1=B[1],h=f.h,
+      var k=ease(u),A=P[f.a],B=f.world?[P.out2[0]-58,P.out2[1]+OY[f.out]]:f.keep?[P.out[0]-58,oy(f.out)]:[P[f.b][0]+f.e[0],P[f.b][1]+f.e[1]],x0=A[0]+f.o[0],y0=A[1]+f.o[1],x1=B[0],y1=B[1],h=f.h,
           s=u<.25?f.s+(1-f.s)*u*4:u>.8&&!f.keep?1-(1-f.s)*(u-.8)*5:1;
       // schmal: Wechsel in die nächste Reihe läuft durch die Lücke zwischen den Reihen
       if(!f.keep&&tall.matches){y0=y1=A[1]+(A[1]!==P[f.b][1]?195:6);h=0;}
+      if(f.down){h=0;if(tall.matches){x0=x1=A[0];y0=950;y1=1004;}else{y0=y1=392;}}
+      if(f.world&&tall.matches){f.g.style.display='none';return;}
       f.g.style.display='';f.g.setAttribute('opacity',Math.min(1,u*6,f.keep?1:(1-u)*6).toFixed(2));
       f.g.setAttribute('transform','translate('+(x0+(x1-x0)*k).toFixed(1)+' '+(y0+(y1-y0)*k-4*h*k*(1-k)).toFixed(1)+') scale('+s.toFixed(2)+')');
     });
     var talk=bump(t,.2,4.6);
     [].forEach.call(waves,function(w,n){w.setAttribute('opacity',(talk*(.25+.75*Math.max(0,Math.sin(t*7-n*1.1)))).toFixed(2));});
     mic.setAttribute('r',(14+talk*2*Math.abs(Math.sin(t*5))).toFixed(1));
-    [['person',.2,4],['phone',3.2,7.4],['claude',7.6,11.4],['lector',11.4,14.6],['book',14.6,18.4]].forEach(function(z){glow[z[0]].style.opacity=(bump(t,z[1],z[2])*.16).toFixed(3);});
+    [['person',.2,4],['phone',3.2,7.4],['claude',7.6,11.4],['lector',11.4,14.6],['book',14.6,18.8],['trans',21.4,24.6]].forEach(function(z){glow[z[0]].style.opacity=(bump(t,z[1],z[2])*.16).toFixed(3);});
     // Das Manuskript schreibt sich Zeile für Zeile, der Stift geht mit
     var w=c((t-7.9)/2)*7,n0=Math.min(6,Math.floor(w)),wd=n0===6?40:68;
     [].forEach.call(lines,function(p,n){var full=n===6?40:68,v=c(w-n);p.setAttribute('d','M-36 '+(-34+n*14)+'h'+(full*v).toFixed(1));p.setAttribute('opacity',v>0?1:0);});
@@ -129,12 +135,18 @@
     pen.setAttribute('transform','translate('+(-36+wd*c(w-n0)).toFixed(1)+' '+(-34+n0*14)+')');
     [].forEach.call(fix,function(p,n){p.setAttribute('opacity',c((t-12.1-n*.3)/.25).toFixed(2));});
     outs.forEach(function(g,n){g.setAttribute('opacity',(.38+.62*c((t-16.9-n*.3)/.3)).toFixed(2));});
+    [].forEach.call(trl,function(p,n){p.setAttribute('d','M14 '+(-32+n*16)+'h'+(([42,36,44,30][n])*c((t-21.5-n*.35)/.4)).toFixed(1));p.setAttribute('opacity',t>21.5+n*.35?1:0);});
+    lb.forEach(function(g,n){var v=c((t-24.4-n*.32)/.5),q=lbp(n);g.setAttribute('opacity',(.22+.78*v).toFixed(2));g.setAttribute('transform','translate('+q[0]+' '+(q[1]+(1-ease(v))*12).toFixed(1)+')'+(tall.matches?' scale(.78)':''));});
+    outs2.forEach(function(g,n){g.setAttribute('opacity',(.38+.62*c((t-27.5-n*.3)/.3)).toFixed(2));});
     var b=c((t-14.9)/1.1);bk.setAttribute('opacity',b.toFixed(2));bk.setAttribute('transform','translate(0 '+((1-ease(b))*18).toFixed(1)+') scale('+(.9+.1*ease(b)).toFixed(3)+')');
-    li.forEach(function(x,n){var on=t>=ON[n];x.classList.toggle('on',on);x.classList.toggle('now',on&&t<(ON[n+1]||18.4));});
+    li.forEach(function(x,n){var on=t>=ON[n];x.classList.toggle('on',on);x.classList.toggle('now',on&&t<Math.min(ON[n+1]||99,ON[n]+3.8));});
   }
+  // Bücher in fünf Sprachen: breit nebeneinander, schmal zwei über drei
+  function lbp(n){return tall.matches?(n<2?[-25+n*50,-54]:[-50+(n-2)*50,22]):[-140+n*70,0];}
   function lay(){
-    P=tall.matches?TALL:WIDE;svg.classList.toggle('tall',tall.matches);svg.setAttribute('viewBox',tall.matches?'0 -26 350 936':'0 0 1120 336');
+    P=tall.matches?TALL:WIDE;svg.classList.toggle('tall',tall.matches);svg.setAttribute('viewBox',tall.matches?'0 -26 350 1600':'0 0 1120 690');
     outs.forEach(function(g,n){g.setAttribute('transform','translate('+(P.out[0]-58)+' '+oy(n)+')');});
+    outs2.forEach(function(g,n){g.setAttribute('transform','translate('+(P.out2[0]-58)+' '+(P.out2[1]+OY[n])+')');});
     Object.keys(P).forEach(function(k){if(st[k])st[k].setAttribute('transform','translate('+P[k]+')');var l=q('[data-lab='+k+']');l.setAttribute('transform','translate('+P[k][0]+' '+(P[k][1]+(tall.matches?102:110))+')');});
     draw(T);
   }
@@ -167,7 +179,7 @@
     var row=null,n=0,step=g.classList.contains('chips')?.035:g.classList.contains('stairs')?.13:.1;
     [].forEach.call(g.children,function(c){var t=Math.round(c.getBoundingClientRect().bottom);if(row===null||Math.abs(t-row)>60){row=t;n=0;}add(c,Math.min(n++,9)*step,'');});
   });
-  each('.rail,.view-panels,.tabs,.goals,main .shot.narrow',function(x){add(x,.1,'frame-in');});
+  each('.next-step,.rail,.view-panels,.tabs,.goals,main .shot.narrow',function(x){add(x,.1,'frame-in');});
   each('.actions.more,.pool,.kinds,.suite-note,.result-note,.story-note',function(x){add(x,0,'');});
   var io=new IntersectionObserver(function(list){list.forEach(function(e){if(e.isIntersecting)show(e.target);});},{rootMargin:'99999px 0px -9% 0px'});
   function show(el){io.unobserve(el);el.classList.add('da');}
