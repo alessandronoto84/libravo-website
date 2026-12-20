@@ -150,3 +150,51 @@
   new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;kick();},{threshold:.15}).observe(svg);
   svg.stageAt=function(t){run=false;lbl();T=t;draw(t);};
 })();
+
+// Aufbau beim Scrollen: Überschriften, Karten und Bilder kommen einmal ruhig herein. Was beim Laden schon zu sehen ist, bleibt stehen.
+(function(){
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var edge=window.innerHeight*.92,all=[];
+  function add(el,delay,kind){
+    if(el.classList.contains('rv')||el.closest('[hidden]')||el.getBoundingClientRect().top<edge)return;
+    el.style.setProperty('--rd',delay.toFixed(2)+'s');el.classList.add('rv');if(kind)el.classList.add(kind);all.push(el);
+  }
+  function each(sel,fn){[].forEach.call(document.querySelectorAll(sel),fn);}
+  // Kopf eines Abschnitts: Titel, Linie und Vorspann nacheinander
+  each('main section:not(.hero) .head,main section:not(.hero) .step-head,.close-grid>div',function(h){[].forEach.call(h.children,function(c,i){add(c,Math.min(i,4)*.09,c.tagName==='HR'?'rule':'');});});
+  // Reihen: ein Teil nach dem anderen. Die Verzögerung zählt nur innerhalb einer Zeile, damit am Handy nichts wartet.
+  each('.stairs,.made-grid,.who,.plans,.timeline,.checkout,.terms,.doors,.chips,.watch,.lanes,.faq,.duo',function(g){
+    var row=null,n=0,step=g.classList.contains('chips')?.035:g.classList.contains('stairs')?.13:.1;
+    [].forEach.call(g.children,function(c){var t=Math.round(c.getBoundingClientRect().bottom);if(row===null||Math.abs(t-row)>60){row=t;n=0;}add(c,Math.min(n++,9)*step,'');});
+  });
+  each('.rail,.view-panels,.tabs,.goals,main .shot.narrow',function(x){add(x,.1,'frame-in');});
+  each('.actions.more,.pool,.kinds,.suite-note,.result-note,.story-note',function(x){add(x,0,'');});
+  var io=new IntersectionObserver(function(list){list.forEach(function(e){if(e.isIntersecting)show(e.target);});},{rootMargin:'99999px 0px -9% 0px'});
+  function show(el){io.unobserve(el);el.classList.add('da');}
+  // Danach alles wieder abnehmen, damit Knöpfe und Karten ihre eigenen Übergänge behalten
+  document.addEventListener('transitionend',function(e){var t=e.target;if(e.propertyName==='transform'&&t.classList&&t.classList.contains('da')&&!t.closest('.timeline'))clear(t);});
+  function clear(t){t.classList.remove('rv','da','frame-in');t.style.removeProperty('--rd');}
+  all.forEach(function(el){io.observe(el);});
+  document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.rv:not(.da)');if(t)show(t);});
+
+  var sky=document.querySelector('.sky');
+  if(sky&&sky.getBoundingClientRect().top>edge){
+    sky.querySelector('.path').setAttribute('pathLength','1');
+    var at={},stars=[].slice.call(sky.querySelectorAll('.ba,.cl,.bl')),nums=sky.querySelectorAll('.num text');
+    stars.forEach(function(c,i){var d=(.35+i*.28).toFixed(2)+'s';at[c.getAttribute('cx')+','+c.getAttribute('cy')]=d;c.style.setProperty('--sd',d);if(nums[i])nums[i].style.setProperty('--sd',d);});
+    [].forEach.call(sky.querySelectorAll('.halo'),function(c){c.style.setProperty('--sd',at[c.getAttribute('cx')+','+c.getAttribute('cy')]||'0s');});
+    sky.classList.add('wait');
+    new IntersectionObserver(function(l,o){if(l[l.length-1].isIntersecting){sky.classList.add('go');o.disconnect();}},{threshold:.35}).observe(sky);
+  }
+})();
+
+// Das Regal im Kopfbereich wandert beim Scrollen etwas langsamer mit
+(function(){
+  var s=document.querySelector('.scene');
+  if(!s||window.matchMedia('(prefers-reduced-motion:reduce)').matches||!window.matchMedia('(min-width:821px)').matches)return;
+  var wait=false,h=s.parentNode;
+  window.addEventListener('scroll',function(){
+    if(wait)return;wait=true;
+    requestAnimationFrame(function(){wait=false;var y=window.scrollY;if(y<=h.offsetHeight+80)s.style.transform='translateY('+(y*.14).toFixed(1)+'px)';});
+  },{passive:true});
+})();
