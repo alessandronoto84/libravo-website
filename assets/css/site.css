@@ -534,3 +534,4 @@ html.js .panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip
   .sky.wait.go :is(.ba,.cl,.bl,.num text){opacity:1;transition:opacity .5s var(--sd,0s)}
   .sky.wait.go .halo{opacity:.16;transition:opacity .9s var(--sd,0s)}
 }
+.plan-cta.bald{opacity:.6;cursor:default;pointer-events:none}
