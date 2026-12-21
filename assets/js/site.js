@@ -211,13 +211,25 @@
   },{passive:true});
 })();
 
-// Film: großer Abspielknopf über dem Vorschaubild, danach normale Steuerung
+// Film: startet stumm, sobald er zu sehen ist, „Ton an“ spielt ihn von vorn mit Ton.
+// Wer weniger Bewegung eingestellt hat, bekommt stattdessen den großen Abspielknopf.
 (function(){
+  var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   document.querySelectorAll('.film-frame').forEach(function(f){
-    var v=f.querySelector('video'),b=f.querySelector('.film-play');
-    if(!v||!b)return;
-    v.removeAttribute('controls');b.hidden=false;
-    b.addEventListener('click',function(){b.hidden=true;v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});
-    v.addEventListener('ended',function(){v.removeAttribute('controls');v.load();b.hidden=false;});
+    var v=f.querySelector('video'),play=f.querySelector('.film-play'),snd=f.querySelector('.film-sound');
+    if(!v||!play||!snd)return;
+    var mitTon=false;
+    v.removeAttribute('controls');
+    function go(){var p=v.play();if(p&&p.catch)p.catch(function(){play.hidden=false;snd.hidden=true;});}
+    function laut(){mitTon=true;snd.hidden=true;play.hidden=true;v.loop=false;v.muted=false;v.currentTime=0;v.setAttribute('controls','');go();v.focus();}
+    play.addEventListener('click',laut);
+    snd.addEventListener('click',laut);
+    v.addEventListener('ended',function(){if(mitTon){mitTon=false;v.removeAttribute('controls');v.muted=true;v.currentTime=0;if(still){play.hidden=false;}else{v.loop=true;snd.hidden=false;go();}}});
+    if(still||!('IntersectionObserver' in window)){play.hidden=false;return;}
+    v.loop=true;snd.hidden=false;
+    new IntersectionObserver(function(e){
+      if(e[0].isIntersecting){if(v.preload!=='auto')v.preload='auto';if(v.paused)go();}
+      else if(!v.paused)v.pause();
+    },{threshold:.45}).observe(v);
   });
 })();

@@ -551,3 +551,9 @@ html.js .panel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip
   .film-grid{grid-template-columns:minmax(0,1fr)}
   .film-box{max-width:280px}
 }
+.film-sound{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:var(--accent);color:var(--night);font:600 .95rem/1 var(--f-body);cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.6)}
+.film-sound svg{width:22px;height:22px;fill:var(--night);stroke:var(--night);stroke-width:0}
+.film-sound svg .w{fill:none;stroke-width:2;stroke-linecap:round}
+.film-sound:hover{background:var(--btn-hover)}
+.film-sound:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.film-play[hidden],.film-sound[hidden]{display:none}
