@@ -210,3 +210,14 @@
     requestAnimationFrame(function(){wait=false;var y=window.scrollY;if(y<=h.offsetHeight+80)s.style.transform='translateY('+(y*.14).toFixed(1)+'px)';});
   },{passive:true});
 })();
+
+// Film: großer Abspielknopf über dem Vorschaubild, danach normale Steuerung
+(function(){
+  document.querySelectorAll('.film-frame').forEach(function(f){
+    var v=f.querySelector('video'),b=f.querySelector('.film-play');
+    if(!v||!b)return;
+    v.removeAttribute('controls');b.hidden=false;
+    b.addEventListener('click',function(){b.hidden=true;v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});
+    v.addEventListener('ended',function(){v.removeAttribute('controls');v.load();b.hidden=false;});
+  });
+})();
